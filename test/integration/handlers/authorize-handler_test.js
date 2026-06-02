@@ -699,7 +699,7 @@ describe('AuthorizeHandler integration', function() {
       data.client.should.deep.equal(client);
       data.user.should.deep.equal(user);
       data.expiresAt.should.be.instanceOf(Date);
-      data.redirectUri.should.equal(client.redirectUris[0]);
+      should.not.exist(data.redirectUri);
       response.status.should.equal(302);
       response
         .get('location')
